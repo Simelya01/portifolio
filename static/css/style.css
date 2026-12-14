@@ -1,20 +1,118 @@
-/* Barra de rolagem personalizada combinando com a paleta */
+/* =========================================
+   VARIÁVEIS DA PALETA: VINHO PROFUNDO
+   ========================================= */
+:root {
+  --bg-page: #1b0303;          /* Bordô profundo (base do site) */
+  --bg-card: #2d0505;          /* Vinho escuro elegante para cards */
+  --bg-card-alt: #3f0808;      /* Vinho médio para badges e superfícies */
+  --bg-header: rgba(27, 3, 3, 0.88);
+  --border-color: rgba(255, 255, 255, 0.12);
+  --text-main: #ffffff;        /* Branco puro */
+  --text-secondary: #f3d4d4;   /* Branco rosado suave para textos */
+  --text-muted: #cfa3a3;       /* Tom claro para subtítulos e metadados */
+}
+
+/* =========================================
+   FUNDO PRINCIPAL & CABEÇALHO
+   ========================================= */
+body {
+  background: radial-gradient(circle at top left, #590808 0%, #260404 45%, #160202 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--text-main) !important;
+}
+
+header {
+  background-color: var(--bg-header) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* =========================================
+   ADAPTAÇÃO DE CARDS E SUPERFÍCIES
+   ========================================= */
+.bg-\[\#080D1B\],
+.bg-\[\#080D1B\]\/95,
+.bg-\[\#080D1B\]\/90,
+.bg-\[\#0D142B\] {
+  background-color: rgba(48, 6, 6, 0.85) !important;
+  backdrop-filter: blur(8px);
+}
+
+.bg-\[\#040711\],
+.bg-\[\#040711\]\/70,
+.bg-\[\#0B1021\],
+.bg-\[\#03050C\] {
+  background-color: rgba(24, 2, 2, 0.9) !important;
+}
+
+/* Adapta a capa técnica dos projetos sem imagem para o tom vinho */
+.from-\[\#0D142B\] {
+  background-image: linear-gradient(135deg, #4a0707 0%, #290404 55%, #170202 100%) !important;
+}
+
+/* Ajusta o banner de contato */
+#contato > div:first-child {
+  background: linear-gradient(135deg, #6b0909 0%, #3b0404 55%, #1f0202 100%) !important;
+  border-color: rgba(252, 165, 165, 0.25) !important;
+}
+
+/* =========================================
+   BOTÕES & DESTAQUES DE TEXTO
+   ========================================= */
+.bg-rose-700 {
+  background-color: #dc2626 !important;
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.4) !important;
+}
+
+.bg-rose-700:hover {
+  background-color: #ef4444 !important;
+}
+
+.text-rose-400,
+.text-rose-500 {
+  color: #fca5a5 !important; /* Coral luminoso para leitura nítida no fundo vinho */
+}
+
+.text-slate-300 {
+  color: var(--text-secondary) !important;
+}
+
+.text-slate-400 {
+  color: var(--text-muted) !important;
+}
+
+/* =========================================
+   OVERLAY TECH SUTIL DE CÓDIGO (</>)
+   ========================================= */
+.tech-pattern-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06; /* Nítido na medida certa sem cansar a leitura */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Simbolo </> --%3E%3Cpolyline points='35 42 25 50 35 58'/%3E%3Cpolyline points='55 42 65 50 55 58'/%3E%3Cline x1='48' y1='38' x2='42' y2='62'/%3E%3C!-- Simbolo { } deslocado --%3E%3Cpath d='M125 122 c-4 0 -5 3 -5 6 v4 c0 3 -3 4 -5 4 c2 0 5 1 5 4 v4 c0 3 1 6 5 6'/%3E%3Cpath d='M145 122 c4 0 5 3 5 6 v4 c0 3 3 4 5 4 c-2 0 -5 1 -5 4 v4 c0 3 -1 6 -5 6'/%3E%3C!-- Pontos de circuito / grid --%3E%3Ccircle cx='135' cy='45' r='1.5' fill='%23ffffff'/%3E%3Ccircle cx='45' cy='135' r='1.5' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 95%);
+}
+
+/* =========================================
+   BARRAS DE ROLAGEM PERSONALIZADAS
+   ========================================= */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c0a09; /* stone-950 */
+  background: #160202;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #292524; /* stone-800 */
+  background: #4a0707;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #881337; /* rose-900 (vinho) */
+  background: #dc2626;
 }
+
 /* Esconde a barra de rolagem interna do swiper mantendo o scroll funcional */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -23,126 +121,4 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-/* =========================================
-   SISTEMA DE TEMAS (ESCURO PADRÃO / CLARO)
-   ========================================= */
-:root {
-  --bg-page: #040711;
-  --bg-card: #080d1b;
-  --bg-card-alt: #0b1021;
-  --bg-header: rgba(4, 7, 17, 0.85);
-  --border-color: rgba(255, 255, 255, 0.1);
-  --text-main: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-}
-
-html.light-theme {
-  --bg-page: #f5f5f5;          /* Fundo rosa bem suave (rose-50) */
-  --bg-card: #ffd5db;          /* Cards branco rosado bem leve */
-  --bg-card-alt: #ffe4e6;      /* Superfícies secundárias e badges (rose-100) */
-  --bg-header: rgba(255, 241, 242, 0.88);
-  --border-color: rgba(190, 18, 60, 0.16); /* Bordas sutis em tom vinho rosado */
-  --text-main: #03000b;        /* Texto principal vinho bem escuro (em vez de preto duro) */
-  --text-secondary: #582032;   /* Texto de leitura em tom ameixa suave */
-  --text-muted: #8d435b;       /* Texto auxiliar rosado */
-}
-
-/* Aplicação suave das variáveis */
-body {
-  background-color: var(--bg-page) !important;
-  color: var(--text-main) !important;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-header {
-  background-color: var(--bg-header) !important;
-  border-color: var(--border-color) !important;
-}
-
-/*Adaptação automática dos cards e blocos escuros para o tema claro */
-html.light-theme .bg-\[\#080D1B\],
-html.light-theme .bg-\[\#080D1B\]\/95,
-html.light-theme .bg-\[\#080D1B\]\/90,
-html.light-theme .bg-\[\#0D142B\] {
-  background-color: var(--bg-card) !important;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-}
-
-html.light-theme .bg-\[\#040711\],
-html.light-theme .bg-\[\#040711\]\/70,
-html.light-theme .bg-\[\#0B1021\],
-html.light-theme .bg-\[\#03050C\] {
-  background-color: var(--bg-card-alt) !important;
-}
-
-/* Adaptação de textos brancos/claros quando estiver no modo claro */
-html.light-theme .text-white {
-  color: var(--text-main) !important;
-}
-
-/* Mantém texto branco dentro dos botões vinho (rose-700) */
-html.light-theme .bg-rose-700,
-html.light-theme .bg-rose-700 * {
-  color: #ffffff !important;
-}
-
-html.light-theme .text-slate-200,
-html.light-theme .text-slate-300 {
-  color: var(--text-secondary) !important;
-}
-
-html.light-theme .text-slate-400 {
-  color: var(--text-muted) !important;
-}
-
-/* Deixa as bordas internas dos cards de projeto mais delicadas no rosa suave */
-html.light-theme .border-white\/10,
-html.light-theme .border-white\/15,
-html.light-theme .border-y {
-  border-color: rgba(190, 18, 60, 0.15) !important;
-}
-
-html.light-theme #contato > div:first-child {
-  background: linear-gradient(135deg, #fff8f9 0%, #ffe4e6 100%) !important;
-  border-color: rgba(190, 18, 60, 0.3) !important;
-}
-
-/* 1. Corrige a pílula/badge do topo ("WEB DESIGN • FULL STACK...") no tema claro */
-html.light-theme .bg-rose-950\/60,
-html.light-theme .bg-rose-950\/70,
-html.light-theme .bg-rose-950\/80 {
-  background-color: #ffe4e6 !important; /* rosa suave (rose-100) */
-  border-color: rgba(190, 18, 60, 0.25) !important;
-}
-
-html.light-theme .text-rose-400 {
-  color: #be123c !important; /* vinho mais legível sobre o fundo claro (rose-700) */
-}
-
-/* 2. Corrige a capa técnica dos projetos (onde aparece </HTML5> e CASE 01) */
-html.light-theme .from-\[\#0D142B\] {
-  background-image: linear-gradient(135deg, #ffe4e6 0%, #fff1f2 50%, #fecdd3 100%) !important;
-}
-
-/* Ajusta a caixinha do </HTML5> dentro da capa no tema claro */
-html.light-theme .bg-black\/40,
-html.light-theme .bg-black\/50 {
-  background-color: rgba(255, 255, 255, 0.75) !important;
-  border-color: rgba(190, 18, 60, 0.25) !important;
-}
-
-/* 3. Suaviza a barra lateral do card "Sobre Mim" no tema claro */
-html.light-theme #sobre .from-rose-600 {
-  background-image: linear-gradient(to bottom, #be123c, #fda4af) !important;
-}
-
-/* Corrige os brilhos desfocados do fundo (glow) no tema rosa suave */
-html.light-theme .bg-blue-950\/30 {
-  background-color: rgba(254, 205, 211, 0.45) !important; /* rose-200 bem leve */
-}
-
-html.light-theme .bg-rose-900\/20 {
-  background-color: rgba(251, 113, 133, 0.15) !important; /* rose-400 bem sutil */
 }

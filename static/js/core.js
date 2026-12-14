@@ -155,35 +155,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Atualiza seleção e centraliza o card na trilha horizontal
-  function selectProject(index) {
+ // Atualiza seleção e centraliza apenas a trilha horizontal (sem rolar a página inteira)
+  function selectProject(index, shouldScroll = false) {
     activeIndex = index;
     renderFeatured(activeIndex);
     renderSwiper();
 
-    const activeCard = swiperContainer.querySelector(`[data-index="${index}"]`);
-    if (activeCard) {
-      activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    if (shouldScroll) {
+      const activeCard = swiperContainer.querySelector(`[data-index="${index}"]`);
+      if (activeCard) {
+        const scrollPosition =
+          activeCard.offsetLeft -
+          swiperContainer.offsetLeft -
+          swiperContainer.clientWidth / 2 +
+          activeCard.clientWidth / 2;
+
+        swiperContainer.scrollTo({
+          left: scrollPosition,
+          behavior: "smooth"
+        });
+      }
     }
   }
 
-  // Botões de seta Anterior / Próximo
+  // Botões de seta Anterior / Próximo (passando true para rolar o carrossel horizontal)
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
       const newIndex = (activeIndex - 1 + projectsData.length) % projectsData.length;
-      selectProject(newIndex);
+      selectProject(newIndex, true);
     });
   }
 
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
       const newIndex = (activeIndex + 1) % projectsData.length;
-      selectProject(newIndex);
+      selectProject(newIndex, true);
     });
   }
 
-  // Inicializa no primeiro projeto
-  selectProject(0);
+  // Inicializa no primeiro projeto SEM rolar a página
+  selectProject(0, false);
 });
 
 
@@ -200,3 +211,32 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 2000);
     });
   });
+
+  const header = document.getElementById("main-header");
+  let lastScrollY = window.scrollY;
+
+  if (header) {
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+
+      // Se estiver bem no topo da página, garante que a barra esteja visível
+      if (currentScrollY <= 80) {
+        header.classList.remove("-translate-y-full");
+        lastScrollY = currentScrollY;
+        return;
+      }
+
+      // Evita disparos por micro-movimentos (especialmente no mobile)
+      if (Math.abs(currentScrollY - lastScrollY) < 8) return;
+
+      if (currentScrollY > lastScrollY) {
+        // Rolando para baixo -> sobe a navbar para fora da tela
+        header.classList.add("-translate-y-full");
+      } else {
+        // Rolando para cima -> traz a navbar de volta
+        header.classList.remove("-translate-y-full");
+      }
+
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+  }

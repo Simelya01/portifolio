@@ -5,261 +5,275 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simelya | Full Stack Developer</title>
 
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b0303'/%3E%3Cpath d='M22 22 L12 32 L22 42 M42 22 L52 32 L42 42 M36 18 L28 46' fill='none' stroke='%23ef4444' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <!-- Tailwind CSS v4 -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <!-- Fonte Inter + JetBrains Mono para detalhes técnicos -->
+  <!-- Fontes Inter, JetBrains Mono & Pixelify Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
 
   <style type="text/tailwindcss">
     @theme {
       --font-pixel: "Pixelify Sans", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
     }
   </style>
   <link rel="stylesheet" href="./static/css/style.css">
-</head>
-<body class="bg-[#040711] text-slate-100 antialiased selection:bg-rose-700 selection:text-white">
 
-  <!-- Brilho sutil de fundo no topo (efeito glow estilo Defenz) -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-rose-900/20 blur-[130px] rounded-full"></div>
-    <div class="absolute top-60 right-0 w-[400px] h-[400px] bg-blue-950/30 blur-[120px] rounded-full"></div>
+  <link rel="icon" type="image/png" href="./static/img/icons/em.png">
+</head>
+<body class="bg-[#120202] text-white antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Fundo Fixo: Degradê Vinho & Preto + Overlay Tech (</>) -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_top_left,#590808_0%,#240404_45%,#0D0101_100%)]">
+    <!-- Brilhos sutis em vinho e carmesim -->
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-red-700/20 blur-[130px] rounded-full"></div>
+    <div class="absolute top-60 right-0 w-[400px] h-[400px] bg-rose-950/40 blur-[120px] rounded-full"></div>
+    
+    <!-- Malha Tech sutil com símbolos </> e { } -->
+    <div class="tech-pattern-overlay" aria-hidden="true"></div>
   </div>
 
-  <!-- Navbar estilo Enterprise Tech -->
-  <header class="sticky top-0 z-50 bg-[#040711]/85 backdrop-blur-md border-b border-white/10">
+  <!-- Navbar Inteligente (Vinho Escuro Translúcido) -->
+  <header id="main-header" class="sticky top-0 z-50 bg-[#140202]/85 backdrop-blur-md border-b border-white/10 transition-transform duration-300 ease-in-out">
     <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="#" class="text-lg font-extrabold tracking-wider uppercase text-white flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block shadow-[0_0_10px_#e11d48]"></span>
-        SIMELYA<span class="text-rose-500">.DEV</span>
+        <span class="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block shadow-[0_0_10px_#dc2626]"></span>
+        SIMELYA<span class="text-red-400">.DEV</span>
       </a>
 
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400 font-pixel">
-      <a href="#servicos" class="hover:text-white transition-colors">Atuação</a>|
-      <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>|
-      <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>|
-      <a href="#contato" class="hover:text-white transition-colors">Contato</a>
-    </div>
-<div class="flex items-center gap-3">
-  <a href="./static/docs/Currículo_Simelya.pdf" download class="px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(225,29,72,0.3)]">
-    Baixar Currículo
-  </a>
-</div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b4b4] font-pixel">
+        <a href="#servicos" class="hover:text-white transition-colors">Atuação</a>
+        <span class="text-white/20">|</span>
+        <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
+        <span class="text-white/20">|</span>
+        <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+        <span class="text-white/20">|</span>
+        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="./static/docs/Currículo_Simelya.pdf" download class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(220,38,38,0.35)]">
+          Baixar Currículo
+        </a>
+      </div>
     </nav>
   </header>
 
   <main class="max-w-6xl mx-auto px-6">
-    
-<!-- HERO SECTION -->
-<section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-  <div class="flex-1 text-center md:text-left">
-    <div class="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-rose-950/60 border border-rose-700/40 text-rose-400 text-xs font-mono uppercase tracking-wider">
-      <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
-      Web Design • Full Stack • Infraestrutura
-    </div>
-
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6 font-pixel">
-      Sites modernos.<br>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-red-300 font-pixel">
-        Sistemas robustos.
-      </span>
-    </h1>
-
-    <p class="text-slate-400 text-base md:text-lg max-w-xl mb-8 leading-relaxed">
-      Do visual ao servidor: crio <strong class="text-slate-200 font-semibold">sites estratégicos, landing pages responsivas</strong> e <strong class="text-slate-200 font-semibold">sistemas web completos</strong> com foco em design, velocidade e segurança.
-    </p>
-
-    <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
-      <a href="#projetos" class="px-6 py-3.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-sm font-semibold transition-all shadow-[0_0_25px_rgba(190,18,60,0.45)]">
-        Ver Projetos & Sites
-      </a>
-      <a href="#contato" class="px-6 py-3.5 rounded-lg bg-[#0B1021] hover:bg-[#111833] text-slate-200 text-sm font-semibold border border-white/10 hover:border-rose-600/50 transition-all">
-        Solicitar Orçamento / Contato
-      </a>
-    </div>
-  </div>
-
-  <!-- Foto com Moldura Tech Deslocada -->
-  <div class="relative group w-60 md:w-72">
-    <div class="absolute -inset-0.5 translate-x-3 translate-y-3 rounded-2xl border border-rose-600/60 bg-gradient-to-br from-rose-900/30 to-transparent transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"></div>
-    <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0B1021] shadow-2xl">
-      <img 
-        src="./static/img/profile/photo-profile.webp" 
-        alt="Simelya - Full Stack Developer" 
-        class="w-full h-76 md:h-84 object-cover transition-transform duration-500 group-hover:scale-105"
-      >
-    </div>
-    <div class="absolute -bottom-3 -left-3 px-3.5 py-1.5 rounded-lg bg-[#080D1B] border border-rose-700/60 shadow-xl flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-      <span class="text-xs font-mono text-slate-200">Web • Full Stack • TI</span>
-    </div>
-  </div>
-</section>
-
-<!-- SEÇÃO: O QUE EU FAÇO (Fala com clientes e com recrutadores de TI) -->
-<section id="servicos" class="py-12 border-y border-white/10">
-  <div class="mb-8">
-    <span class="text-xs font-mono uppercase tracking-widest text-rose-500">// Áreas de Atuação</span>
-    <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">Como posso ajudar no seu projeto</h2>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <!-- Card 1: Foco em Clientes / Web Design -->
-    <div class="p-6 rounded-2xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all group">
-      <span class="text-xs font-mono text-rose-500">01 // WEB & UI DESIGN</span>
-      <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-rose-400 transition-colors">
-        Sites & Landing Pages
-      </h3>
-      <p class="text-sm text-slate-400 leading-relaxed mb-5">
-        Criação de sites institucionais, portfólios e páginas de captura modernas, rápidas, otimizadas para o Google e adaptadas para qualquer tela.
-      </p>
-      <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-300">
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">Tailwind CSS</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">JavaScript</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">Figma</span>
-      </div>
-    </div>
-
-    <!-- Card 2: Foco em Sistemas Completos -->
-    <div class="p-6 rounded-2xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all group">
-      <span class="text-xs font-mono text-rose-500">02 // DESENVOLVIMENTO FULL STACK</span>
-      <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-rose-400 transition-colors">
-        Sistemas Web Sob Medida
-      </h3>
-      <p class="text-sm text-slate-400 leading-relaxed mb-5">
-        Arquitetura e desenvolvimento de plataformas completas, painéis administrativos, controle de dados e integrações com APIs externas.
-      </p>
-      <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-300">
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">Python</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">Django</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">PostgreSQL</span>
-      </div>
-    </div>
-
-    <!-- Card 3: Foco em TI / DevOps / Automação -->
-    <div class="p-6 rounded-2xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all group">
-      <span class="text-xs font-mono text-rose-500">03 // INFRAESTRUTURA & AUTOMAÇÃO</span>
-      <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-rose-400 transition-colors">
-        Deploy, Nuvem & Fluxos IA
-      </h3>
-      <p class="text-sm text-slate-400 leading-relaxed mb-5">
-        Publicação e sustentação de aplicações em servidores Linux, containers Docker, configuração de domínios/SSL e automações de processos.
-      </p>
-      <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-300">
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">Docker & Linux</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">OCI / AWS</span>
-        <span class="px-2.5 py-1 rounded bg-[#040711] border border-white/10">n8n</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SEÇÃO SOBRE & RESUMO PROFISSIONAL -->
-<section id="sobre" class="py-16">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-    
-    <!-- Resumo Profissional Equilibrado (7 colunas) -->
-    <div class="lg:col-span-7 p-8 rounded-2xl bg-[#080D1B]/95 border border-white/10 relative overflow-hidden">
-      <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-rose-600 to-rose-950"></div>
       
-      <span class="text-xs font-mono uppercase tracking-widest text-rose-500">
-        // Sobre Mim
-      </span>
-      <h2 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-5">
-        Visão de produto, design e engenharia de TI
-      </h2>
-      
-      <p class="text-slate-300 text-base leading-relaxed">
-        Sou <strong class="text-white font-semibold">Desenvolvedora Full Stack</strong> e profissional de TI, atuando tanto na criação de <span class="text-rose-400 font-medium">sites modernos, landing pages e interfaces responsivas</span> quanto na construção e sustentação de <span class="text-rose-400 font-medium">sistemas web em produção</span>.
-      </p>
-      <p class="text-slate-400 text-base leading-relaxed mt-4">
-        Atuo desde a concepção visual (UI/UX) até o desenvolvimento back-end com <strong class="text-slate-200 font-medium">Python/Django</strong>, bancos de dados, automações inteligentes e deploy em nuvem (<strong class="text-slate-200 font-medium">Linux, Docker, Nginx, OCI/AWS</strong>).<strong class="text-slate-200 font-medium">Técnica em Desenvolvimento de Sistemas</strong> e Estudante de <strong class="text-slate-200 font-medium">Engenharia Elétrica (Unimontes)</strong>, foco em entregar soluções bonitas, rápidas e tecnicamente confiáveis.
-      </p>
-    </div>
-
-    <!-- Formação & Diferenciais (5 colunas) -->
-    <div class="lg:col-span-5 flex flex-col gap-4">
-      <div class="p-6 rounded-2xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-700/50 transition-colors">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-mono uppercase text-rose-400">Graduação</span>
-          <span class="text-xs font-mono text-slate-500">Em andamento</span>
+    <!-- HERO SECTION -->
+    <section class="py-16 md:py-24 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+      <div class="flex-1 text-center md:text-left">
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3 mb-5 sm:mb-6 rounded-full bg-[#380606]/80 border border-red-400/30 text-red-200 text-[10px] sm:text-xs font-mono uppercase tracking-normal sm:tracking-wider max-w-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping shrink-0"></span>
+          <span class="truncate">Web Design • Full Stack • DevOps</span>
         </div>
-        <h3 class="text-lg font-bold text-white">Engenharia Elétrica</h3>
-        <p class="text-sm text-slate-400 mt-1">Universidade Estadual de Montes Claros (Unimontes)</p>
-      </div>
 
-      <div class="p-6 rounded-2xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-700/50 transition-colors">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-mono uppercase text-rose-400">Formação Técnica</span>
-          <span class="text-xs font-mono text-slate-500">Desenvolvimento</span>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6 font-pixel">
+          Sites modernos.<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-white font-pixel">
+            Sistemas robustos.
+          </span>
+        </h1>
+
+        <p class="text-[#e6c7c7] text-base md:text-lg max-w-xl mb-8 leading-relaxed">
+          Do visual ao servidor: crio <strong class="text-white font-semibold">sites estratégicos, landing pages responsivas</strong> e <strong class="text-white font-semibold">sistemas web completos</strong> com foco em design, velocidade e segurança.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+          <a href="#projetos" class="px-6 py-3.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition-all shadow-[0_0_25px_rgba(220,38,38,0.45)]">
+            Ver Projetos & Sites
+          </a>
+          <a href="#contato" class="px-6 py-3.5 rounded-lg bg-[#240404]/90 hover:bg-[#380606] text-white text-sm font-semibold border border-white/15 hover:border-red-400/50 transition-all">
+            Solicitar Orçamento / Contato
+          </a>
         </div>
-        <h3 class="text-lg font-bold text-white">Técnico em Desenvolvimento de Sistemas</h3>
-        <p class="text-sm text-slate-400 mt-1">Desenvolvimento web, lógica de programação, APIs e banco de dados.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-  <!-- SEÇÃO DE PROJETOS (Painel Destaque + Swiper Horizontal Interno) -->
-<section id="projetos" class="py-24">
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-    <div>
-      <span class="text-xs font-mono uppercase tracking-widest text-rose-500">// Cases & Portfólio</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">
-        Projetos em Destaque
-      </h2>
-    </div>
-
-    <!-- Controles do Swiper (Setas) -->
-    <div class="flex items-center gap-2">
-      <button id="prev-project" aria-label="Projeto anterior" class="w-10 h-10 rounded-lg bg-[#080D1B] border border-white/10 hover:border-rose-600/60 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-      </button>
-      <button id="next-project" aria-label="Próximo projeto" class="w-10 h-10 rounded-lg bg-[#080D1B] border border-white/10 hover:border-rose-600/60 text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- CARD PRINCIPAL UNIFICADO -->
-  <div class="rounded-2xl bg-[#080D1B]/95 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.6)] overflow-hidden">
-    
-    <!-- 1. Palco Superior (Projeto Selecionado em Destaque) -->
-    <div id="featured-project" class="grid grid-cols-1 lg:grid-cols-12 border-b border-white/10">
-      <!-- Preenchido dinamicamente pelo core.js -->
-    </div>
-
-    <!-- 2. Swiper Horizontal Inferior (Os 5 Projetos lado a lado) -->
-    <div class="p-4 md:p-6 bg-[#040711]/70">
-      <div class="flex items-center justify-between mb-3 px-1">
-        <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-          Selecione ou deslize para explorar os 5 projetos
-        </span>
-        <span id="project-counter" class="text-xs font-mono text-rose-400">
-          01 / 05
-        </span>
       </div>
 
-      <!-- Trilha Horizontal Rolável -->
-      <div id="projects-swiper" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 no-scrollbar">
-        <!-- Mini-cards horizontais inseridos pelo core.js -->
+      <!-- Foto com Moldura Tech Deslocada -->
+      <div class="relative group w-60 md:w-72">
+        <div class="absolute -inset-0.5 translate-x-3 translate-y-3 rounded-2xl border border-red-500/50 bg-gradient-to-br from-red-900/40 to-black/60 transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-[#1a0303] shadow-2xl">
+          <img 
+            src="./static/img/profile/photo-profile.webp" 
+            alt="Simelya - Full Stack Developer" 
+            class="w-full h-76 md:h-84 object-cover transition-transform duration-500 group-hover:scale-105"
+          >
+        </div>
+        <div class="absolute -bottom-3 -left-3 px-3.5 py-1.5 rounded-lg bg-[#1a0303] border border-red-500/40 shadow-xl flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+          <span class="text-xs font-mono text-white">Web • Full Stack • TI</span>
+        </div>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
-<!-- SEÇÃO DE CONTATO & CONVERSÃO -->
-    <section id="contato" class="py-20 border-t border-white/10">
+    <!-- SEÇÃO: O QUE EU FAÇO -->
+    <section id="servicos" class="py-14 border-y border-white/10">
+      <div class="mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-red-300">// Áreas de Atuação</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white mt-1">Como posso ajudar no seu projeto</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="p-6 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all group">
+          <span class="text-xs font-mono text-red-300">01 // WEB & UI DESIGN</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-red-300 transition-colors">
+            Sites & Landing Pages
+          </h3>
+          <p class="text-sm text-[#d8b4b4] leading-relaxed mb-5">
+            Criação de sites institucionais, portfólios e páginas de captura modernas, rápidas, otimizadas para o Google e adaptadas para qualquer tela.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono text-white/90">
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">JavaScript</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">Figma</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all group">
+          <span class="text-xs font-mono text-red-300">02 // DESENVOLVIMENTO FULL STACK</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-red-300 transition-colors">
+            Sistemas Web Sob Medida
+          </h3>
+          <p class="text-sm text-[#d8b4b4] leading-relaxed mb-5">
+            Arquitetura e desenvolvimento de plataformas completas, painéis administrativos, controle de dados e integrações com APIs externas.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono text-white/90">
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">Python</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">Django</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">PostgreSQL</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all group">
+          <span class="text-xs font-mono text-red-300">03 // INFRAESTRUTURA & AUTOMAÇÃO</span>
+          <h3 class="text-xl font-bold text-white mt-2 mb-3 group-hover:text-red-300 transition-colors">
+            Deploy, Nuvem & Fluxos IA
+          </h3>
+          <p class="text-sm text-[#d8b4b4] leading-relaxed mb-5">
+            Publicação e sustentação de aplicações em servidores Linux, containers Docker, configuração de domínios/SSL e automações de processos.
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-mono text-white/90">
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">Docker & Linux</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">OCI / AWS</span>
+            <span class="px-2.5 py-1 rounded bg-[#120202] border border-white/10">n8n</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE & RESUMO PROFISSIONAL -->
+    <section id="sobre" class="py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Resumo Profissional (7 colunas) -->
+        <div class="lg:col-span-7 p-8 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-red-500 to-red-950"></div>
+          
+          <span class="text-xs font-mono uppercase tracking-widest text-red-300">
+            // Sobre Mim
+          </span>
+          <h2 class="text-2xl md:text-3xl font-bold text-white mt-2 mb-5">
+            Visão de produto, design e engenharia de TI
+          </h2>
+          
+          <p class="text-[#f3d4d4] text-base leading-relaxed">
+            Sou <strong class="text-white font-semibold">Desenvolvedora Full Stack</strong> e profissional de TI, atuando tanto na criação de <span class="text-red-300 font-medium">sites modernos, landing pages e interfaces responsivas</span> quanto na construção e sustentação de <span class="text-red-300 font-medium">sistemas web em produção</span>.
+          </p>
+          <p class="text-[#d8b4b4] text-base leading-relaxed mt-4">
+            Atuo desde a concepção visual (UI/UX) até o desenvolvimento back-end com <strong class="text-white font-medium">Python/Django</strong>, bancos de dados, automações inteligentes e deploy em nuvem (<strong class="text-white font-medium">Linux, Docker, Nginx, OCI/AWS</strong>). <strong class="text-white font-medium">Técnica em Desenvolvimento de Sistemas</strong> e Estudante de <strong class="text-white font-medium">Engenharia Elétrica (Unimontes)</strong>, foco em entregar soluções bonitas, rápidas e tecnicamente confiáveis.
+          </p>
+        </div>
+
+        <!-- Formação & Diferenciais (5 colunas) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="p-6 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-colors">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono uppercase text-red-300">Graduação</span>
+              <span class="text-xs font-mono text-[#cfa3a3]">Em andamento</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Engenharia Elétrica</h3>
+            <p class="text-sm text-[#d8b4b4] mt-1">Universidade Estadual de Montes Claros (Unimontes)</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-colors">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-mono uppercase text-red-300">Formação Técnica</span>
+              <span class="text-xs font-mono text-[#cfa3a3]">Concluído</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">Técnico em Desenvolvimento de Sistemas</h3>
+            <p class="text-sm text-[#d8b4b4] mt-1">Desenvolvimento web, lógica de programação, APIs e banco de dados.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE PROJETOS (Painel Destaque + Swiper Horizontal Interno) -->
+    <section id="projetos" class="py-14 border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-red-300">// Cases & Portfólio</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-1">
+            Projetos em Destaque
+          </h2>
+        </div>
+
+        <!-- Controles do Swiper (Setas) -->
+        <div class="flex items-center gap-2">
+          <button id="prev-project" aria-label="Projeto anterior" class="w-10 h-10 rounded-lg bg-[#240404] border border-white/15 hover:border-red-400/60 text-[#d8b4b4] hover:text-white flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="next-project" aria-label="Próximo projeto" class="w-10 h-10 rounded-lg bg-[#240404] border border-white/15 hover:border-red-400/60 text-[#d8b4b4] hover:text-white flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD PRINCIPAL UNIFICADO -->
+      <div class="rounded-2xl bg-[#240404]/90 backdrop-blur-sm border border-white/15 shadow-[0_0_50px_rgba(0,0,0,0.75)] overflow-hidden">
+        
+        <!-- 1. Palco Superior (Projeto Selecionado em Destaque) -->
+        <div id="featured-project" class="grid grid-cols-1 lg:grid-cols-12 border-b border-white/10">
+          <!-- Preenchido dinamicamente pelo core.js -->
+        </div>
+
+        <!-- 2. Swiper Horizontal Inferior (Os 5 Projetos lado a lado) -->
+        <div class="p-6 md:p-8 bg-[#120202]/90">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span class="text-xs font-mono uppercase tracking-wider text-[#cfa3a3]">
+              Selecione ou deslize para explorar os 5 projetos
+            </span>
+            <span id="project-counter" class="hidden sm:inline text-xs font-mono text-red-300">
+              01 / 05
+            </span>
+          </div>
+
+          <!-- Trilha Horizontal Rolável -->
+          <div id="projects-swiper" class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 no-scrollbar">
+            <!-- Mini-cards horizontais inseridos pelo core.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE CONTATO & CONVERSÃO -->
+    <section id="contato" class="py-14 border-t border-white/10">
       
       <!-- Banner Principal de Chamada (WhatsApp Direto) -->
-      <div class="relative rounded-2xl bg-gradient-to-br from-[#0D142B] via-[#080D1B] to-[#230914] border border-rose-700/40 p-8 md:p-12 overflow-hidden shadow-[0_0_50px_rgba(190,18,60,0.15)]">
+      <div class="relative rounded-2xl bg-gradient-to-br from-[#6b0909] via-[#380404] to-[#140202] border border-red-400/30 p-8 md:p-12 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.65)]">
         <!-- Brilho decorativo de fundo -->
-        <div class="absolute -right-20 -top-20 w-72 h-72 bg-rose-700/20 blur-[100px] rounded-full pointer-events-none"></div>
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-red-600/20 blur-[100px] rounded-full pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div class="max-w-2xl">
-            <span class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-rose-950/80 border border-rose-700/50 text-rose-400 text-xs font-mono uppercase tracking-wider">
+            <span class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-[#1a0303]/80 border border-red-400/30 text-red-200 text-xs font-mono uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Disponível para projetos & oportunidades
             </span>
@@ -268,26 +282,24 @@
               Tem um projeto em mente ou precisa de um site profissional?
             </h2>
 
-            <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+            <p class="text-[#f3d4d4] text-base md:text-lg leading-relaxed">
               Vamos conversar sobre a sua ideia. Seja para criar um site moderno, desenvolver um sistema sob medida ou estruturar sua aplicação na nuvem, me chame direto no WhatsApp.
             </p>
           </div>
 
-          <!-- Botão WhatsApp com Mensagem Automática -->
-          <!-- TROQUE '5538999999999' PELO SEU NÚMERO COM DDI (55) E DDD (38) -->
           <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
             <a 
               href="https://wa.me/5538988740699?text=Ol%C3%A1%2C%20Simelya!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20quero%20tratar%20sobre%20um%20projeto." 
               target="_blank" 
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-rose-700 hover:bg-rose-600 text-white font-bold text-sm md:text-base transition-all shadow-[0_0_30px_rgba(225,29,72,0.45)] hover:scale-[1.02]"
+              class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm md:text-base transition-all shadow-[0_0_30px_rgba(220,38,38,0.45)] hover:scale-[1.02]"
             >
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.661 1.434 5.174L2 22l4.967-1.399A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
               </svg>
               Iniciar conversa no WhatsApp
             </a>
-            <span class="text-center text-xs font-mono text-slate-400">
+            <span class="text-center text-xs font-mono text-[#e6c7c7]">
               Resposta rápida • Orçamento sem compromisso
             </span>
           </div>
@@ -297,17 +309,17 @@
       <!-- Grade com os 3 Canais Profissionais (E-mail, LinkedIn e GitHub) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
         
-        <!-- Card E-mail (com botão de copiar) -->
-        <div class="p-5 rounded-xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all flex items-center justify-between gap-3 group">
+        <!-- Card E-mail -->
+        <div class="p-5 rounded-xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all flex items-center justify-between gap-3 group">
           <a href="mailto:simelyasouzabrito@gmail.com" class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-lg bg-rose-950/70 border border-rose-800/50 flex items-center justify-center text-rose-400 shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-[#3f0808] border border-red-400/30 flex items-center justify-center text-red-300 shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
               </svg>
             </div>
             <div class="truncate">
-              <span class="block text-xs font-mono text-slate-400">E-mail Direto</span>
-              <span class="block text-sm font-semibold text-white group-hover:text-rose-400 transition-colors truncate">
+              <span class="block text-xs font-mono text-[#cfa3a3]">E-mail Direto</span>
+              <span class="block text-sm font-semibold text-white group-hover:text-red-300 transition-colors truncate">
                 simelyasouzabrito@gmail.com
               </span>
             </div>
@@ -317,34 +329,33 @@
             type="button"
             id="copy-email-btn"
             title="Copiar e-mail"
-            class="px-2.5 py-1.5 rounded-lg bg-[#040711] hover:bg-rose-950/60 border border-white/10 hover:border-rose-700/50 text-xs font-mono text-slate-300 hover:text-rose-300 transition-all shrink-0 cursor-pointer"
+            class="px-2.5 py-1.5 rounded-lg bg-[#120202] hover:bg-[#3f0808] border border-white/10 hover:border-red-400/40 text-xs font-mono text-[#e6c7c7] hover:text-white transition-all shrink-0 cursor-pointer"
           >
             Copiar
           </button>
         </div>
 
         <!-- Card LinkedIn -->
-        <!-- SUBSTITUA O HREF PELO LINK EXATO DO SEU PERFIL NO LINKEDIN -->
         <a 
-          href="https://www.linkedin.com/in/simelya-souza-brito" 
+          href="https://linkedin.com/in/simelya-souza-brito-62a8622a1" 
           target="_blank" 
           rel="noopener noreferrer"
-          class="p-5 rounded-xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all flex items-center justify-between gap-3 group"
+          class="p-5 rounded-xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all flex items-center justify-between gap-3 group"
         >
           <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-lg bg-rose-950/70 border border-rose-800/50 flex items-center justify-center text-rose-400 shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-[#3f0808] border border-red-400/30 flex items-center justify-center text-red-300 shrink-0">
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
             </div>
             <div>
-              <span class="block text-xs font-mono text-slate-400">Networking & Carreira</span>
-              <span class="block text-sm font-semibold text-white group-hover:text-rose-400 transition-colors">
+              <span class="block text-xs font-mono text-[#cfa3a3]">Networking & Carreira</span>
+              <span class="block text-sm font-semibold text-white group-hover:text-red-300 transition-colors">
                 LinkedIn / Simelya Brito
               </span>
             </div>
           </div>
-          <svg class="w-4 h-4 text-slate-500 group-hover:text-rose-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#cfa3a3] group-hover:text-red-300 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
           </svg>
         </a>
@@ -354,22 +365,22 @@
           href="https://github.com/Simelya01" 
           target="_blank" 
           rel="noopener noreferrer"
-          class="p-5 rounded-xl bg-[#080D1B]/95 border border-white/10 hover:border-rose-600/50 transition-all flex items-center justify-between gap-3 group"
+          class="p-5 rounded-xl bg-[#240404]/85 backdrop-blur-sm border border-white/10 hover:border-red-400/50 transition-all flex items-center justify-between gap-3 group"
         >
           <div class="flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-lg bg-rose-950/70 border border-rose-800/50 flex items-center justify-center text-rose-400 shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-[#3f0808] border border-red-400/30 flex items-center justify-center text-red-300 shrink-0">
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
               </svg>
             </div>
             <div>
-              <span class="block text-xs font-mono text-slate-400">Código & Repositórios</span>
-              <span class="block text-sm font-semibold text-white group-hover:text-rose-400 transition-colors">
+              <span class="block text-xs font-mono text-[#cfa3a3]">Código & Repositórios</span>
+              <span class="block text-sm font-semibold text-white group-hover:text-red-300 transition-colors">
                 github.com/Simelya01
               </span>
             </div>
           </div>
-          <svg class="w-4 h-4 text-slate-500 group-hover:text-rose-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#cfa3a3] group-hover:text-red-300 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
           </svg>
         </a>
@@ -380,15 +391,14 @@
   </main>
 
   <!-- RODAPÉ -->
-<footer class="border-t border-white/10 bg-[#03050C] py-8 mt-12">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+  <footer class="border-t border-white/10 bg-[#0d0101] py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#cfa3a3]">
       <div class="flex items-center gap-2 font-mono">
-        <span class="w-2 h-2 rounded-sm bg-rose-600 inline-block"></span>
+        <span class="w-2 h-2 rounded-sm bg-red-600 inline-block"></span>
         <span>SIMELYA.DEV © 2026 — Todos os direitos reservados.</span>
       </div>
     </div>
   </footer>
-</main>
 
   <script src="./static/js/projects-data.js"></script>
   <script src="./static/js/core.js"></script>
