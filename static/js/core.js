@@ -212,28 +212,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const header = document.getElementById("main-header");
+ const header = document.getElementById("main-header");
   let lastScrollY = window.scrollY;
 
   if (header) {
     window.addEventListener("scroll", () => {
       const currentScrollY = window.scrollY;
 
-      // Se estiver bem no topo da página, garante que a barra esteja visível
-      if (currentScrollY <= 80) {
+      // 1. Distância mínima do topo para começar a esconder (ex: 100px)
+      if (currentScrollY <= 100) {
         header.classList.remove("-translate-y-full");
         lastScrollY = currentScrollY;
         return;
       }
 
-      // Evita disparos por micro-movimentos (especialmente no mobile)
-      if (Math.abs(currentScrollY - lastScrollY) < 8) return;
+      // 2. Sensibilidade: quantos pixels precisa rolar para ativar (ex: 15px)
+      if (Math.abs(currentScrollY - lastScrollY) < 15) return;
 
       if (currentScrollY > lastScrollY) {
-        // Rolando para baixo -> sobe a navbar para fora da tela
         header.classList.add("-translate-y-full");
       } else {
-        // Rolando para cima -> traz a navbar de volta
         header.classList.remove("-translate-y-full");
       }
 
