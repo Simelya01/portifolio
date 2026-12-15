@@ -291,4 +291,11 @@ document.addEventListener("DOMContentLoaded", () => {
       lastScrollY = currentScrollY;
     }, { passive: true });
   }
-
+document.querySelectorAll("[data-scroll]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.scroll);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
