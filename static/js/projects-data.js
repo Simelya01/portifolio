@@ -54,7 +54,7 @@ const projectsData = [
     badge: "Extensão & Bugfix",
     description: "Manutenção e correção de bugs em extensão interna do CAA-NM para padronização de prefixos de atendimento no WhatsApp Web após atualizações da plataforma.",
     techs: ["JavaScript", "DOM Manipulation", "Browser Extension"],
-    image: null, // Gera capa técnica automática
+    image: "./static/img/projects/demonstracao.gif",
     repoUrl: "https://github.com/Simelya01/whatsapp-web-prefixer",
     liveUrl: null,
     statusText: null
