@@ -83,30 +83,33 @@
   </div>
 
   <!-- Navbar Inteligente (Vinho Escuro Translúcido) -->
-  <header id="main-header" class="sticky top-0 z-50 bg-[#140202]/85 backdrop-blur-md border-b border-white/10 transition-transform duration-300 ease-in-out">
-    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="text-lg font-extrabold tracking-wider uppercase text-white flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block shadow-[0_0_10px_#dc2626]"></span>
-        SIMELYA<span class="text-red-400">.DEV</span>
+ <!-- No celular: fundo invisível (apenas logo + botão). No desktop (md:): barra completa -->
+<header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-transparent border-b border-transparent md:bg-[#140202]/90 md:backdrop-blur-md md:border-white/10 transform-gpu will-change-transform transition-transform duration-500 ease-in-out">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between">
+    <!-- Logo SIMELYA.DEV -->
+    <a href="#" class="text-base sm:text-lg font-extrabold tracking-wider uppercase text-white flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-sm bg-red-600 inline-block shadow-[0_0_10px_#dc2626]"></span>
+      SIMELYA<span class="text-red-400">.DEV</span>
+    </a>
+
+    <!-- Links (já ficam ocultos no celular via hidden md:flex) -->
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b4b4] font-pixel">
+      <button type="button" data-scroll="servicos" class="hover:text-white transition-colors cursor-pointer">Atuação</button>
+      <span class="text-white/20">|</span>
+      <button type="button" data-scroll="sobre" class="hover:text-white transition-colors cursor-pointer">Sobre</button>
+      <span class="text-white/20">|</span>
+      <button type="button" data-scroll="projetos" class="hover:text-white transition-colors cursor-pointer">Projetos</button>
+      <span class="text-white/20">|</span>
+      <button type="button" data-scroll="contato" class="hover:text-white transition-colors cursor-pointer">Contato</button>
+    </div>
+    <!-- Botão Baixar Currículo -->
+    <div class="flex items-center gap-3">
+      <a href="./static/docs/Currículo_Simelya.pdf" download class="px-3.5 py-2 sm:px-4 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+        Baixar Currículo
       </a>
-
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b4b4] font-pixel">
-        <a href="#servicos" class="hover:text-white transition-colors">Atuação</a>
-        <span class="text-white/20">|</span>
-        <a href="#sobre" class="hover:text-white transition-colors">Sobre</a>
-        <span class="text-white/20">|</span>
-        <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
-        <span class="text-white/20">|</span>
-        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <a href="./static/docs/Currículo_Simelya.pdf" download class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(220,38,38,0.35)]">
-          Baixar Currículo
-        </a>
-      </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
+</header>
 
   <main class="max-w-6xl mx-auto px-6">
       
@@ -436,10 +439,15 @@
     </section>
 
   </opacity: 0.190;>
+  </main>
 
+<<<<<<< HEAD
 
   <!-- RODAPÉ -->
   <footer class="border-t border-white/10 bg-[#0d0101] py-8 mt-12">
+=======
+  <footer class="w-full border-t border-white/10 bg-[#0d0101] py-8 mt-12">
+>>>>>>> 2254ec9b8674cc2641a865b5ba97fe50648ecad0
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#cfa3a3]">
       <div class="flex items-center gap-2 font-mono">
         <span class="w-2 h-2 rounded-sm bg-red-600 inline-block"></span>
